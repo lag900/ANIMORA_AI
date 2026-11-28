@@ -66,3 +66,6 @@ See docs/VOICES.md. Registry/consent checks and the pyworld pitch/formant layer 
 
 ## Shubra + metro clip (examples/)
 9 s, 12 fps, 704x396, Cycles CPU (12 samples + denoise), ~8-14 s/frame on 1 vCPU, 108 frames (~17 min total). Procedural primitives, not AI art, not Disney quality. No speech. SFX/ambience are synthesized. Arabic subtitles written by the developer (not native-checked). CPU-tested. Egyptian voice scripts (scripts/get_egyptian_voice.py, scripts/test_egyptian_voices.py): Implemented, NOT run (GPU/Egyptian quality unvalidated).
+
+## Local image-to-video (LTX-Video 2B distilled 0.9.8): GPU-UNVALIDATED
+src/animora/videogen.py, scripts/get_ltx_i2v.py (download ~16.7 GB, consent + 15 GB floor + sha256), scripts/run_i2v_ltx.py (one command, logs peak VRAM and seconds). CPU-tested: frame math, image fitting, and the pipeline wiring with tiny random weights. NOT tested: loading the real 0.9.8 single file (transformer/VAE from_single_file), 6 GB VRAM fit, speed, quality. Wan 2.2 TI2V-5B: not built (see report).
