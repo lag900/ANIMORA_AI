@@ -63,3 +63,6 @@ Voices are small (~60 MB each) downloads from rhasspy/piper-voices rev 613b6e5ad
 
 ## Voices (research + registry)
 See docs/VOICES.md. Registry/consent checks and the pyworld pitch/formant layer are CPU-tested (tests/test_voices.py). No Egyptian voice is validated; no cloning engine was run.
+
+## Shubra + metro clip (examples/)
+9 s, 12 fps, 704x396, Cycles CPU (12 samples + denoise), ~8-14 s/frame on 1 vCPU, 108 frames (~17 min total). Procedural primitives, not AI art, not Disney quality. No speech. SFX/ambience are synthesized. Arabic subtitles written by the developer (not native-checked). CPU-tested. Egyptian voice scripts (scripts/get_egyptian_voice.py, scripts/test_egyptian_voices.py): Implemented, NOT run (GPU/Egyptian quality unvalidated).

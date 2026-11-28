@@ -116,3 +116,27 @@ def mix(tracks: list[tuple[str, float]], out: str, voice: str | None = None, duc
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[-800:])
     return out
+
+
+def ambient_noise(path: str, seconds: float, kind: str = "street") -> str:
+    """Original synthesized ambience: filtered noise (street = traffic-ish rumble + slow swell, metro = hum + hiss)."""
+    import random
+    rnd = random.Random(3); n = int(SR * seconds); lp = 0.0; out = []
+    k = 0.03 if kind == "street" else 0.015
+    for i in range(n):
+        lp += k * (rnd.uniform(-1, 1) - lp)
+        swell = 0.6 + 0.4 * math.sin(2 * math.pi * 0.35 * i / SR)
+        hum = 0.05 * math.sin(2 * math.pi * 100 * i / SR) if kind == "metro" else 0.0
+        out.append((lp * 2.0 * swell + hum) * min(1, i / SR) * min(1, (n - i) / SR))
+    return _write(path, out)
+
+
+def rumble(path: str, seconds: float) -> str:
+    """Train-arrival rumble: low noise swell + falling brake squeal."""
+    import random
+    rnd = random.Random(5); n = int(SR * seconds); lp = 0.0; out = []
+    for i in range(n):
+        t = i / n; lp += 0.02 * (rnd.uniform(-1, 1) - lp)
+        sq = 0.05 * math.sin(2 * math.pi * (1800 - 900 * t) * i / SR) * (t > 0.6) * (1 - t)
+        out.append((lp * 4 * math.sin(math.pi * t) ** 0.7 + sq))
+    return _write(path, out)

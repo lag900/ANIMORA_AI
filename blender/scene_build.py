@@ -75,18 +75,69 @@ def build_character(c):
             result["assets"][o.name] = {"non_manifold_edges": non_manifold(o), "bone": b}
     return arm, [o for l in parts.values() for o in l]
 
+def box(name, size, loc, m):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.name = name; o.scale = size; o.data.materials.append(m); return o
+
+def build_shubra(env):
+    """Stylized Shubra street (procedural boxes, not a real map): tall apartment blocks with balconies, shop awnings, lamp posts."""
+    road = mat("asphalt", "#4a4a50", 0.9); walk = mat("sidewalk", "#b9b2a4", 0.9)
+    box("road", (24, 12, 0.02), (0, -2.2, 0.01), road)
+    for dx in range(-10, 11, 3): box(f"dash{dx}", (1.4, 0.15, 0.02), (dx, -2.5, 0.03), mat(f"dash{dx}", "#e8e8e8", 0.8)); box("sidewalk_back", (24, 1.6, 0.12), (0, 4.6, 0.06), walk)
+    cols = ["#e8c27a", "#d98b6a", "#9fc5d8", "#e6d9b8", "#c9a0a0", "#a8c9a0"]
+    for i, x in enumerate(range(-10, 11, 4)):
+        h = 5 + (i * 7 % 4); c = mat(f"bld{i}", cols[i % len(cols)], 0.85)
+        box(f"building{i}", (3.8, 2.5, h), (x, 6.4, h / 2), c)
+        win = mat(f"win{i}", "#33485c", 0.3); bal = mat(f"bal{i}", "#6b6f75", 0.7)
+        for fl in range(1, int(h // 1.6)):
+            for dx in (-1.1, 0, 1.1):
+                box(f"w{i}_{fl}_{dx}", (0.6, 0.05, 0.8), (x + dx, 5.13, 1.2 + fl * 1.5), win)
+            box(f"bal{i}_{fl}", (3.0, 0.5, 0.08), (x, 4.95, 0.75 + fl * 1.5), bal)
+        shop = mat(f"shop{i}", ["#c0392b", "#2e86c1", "#27ae60", "#f1c40f"][i % 4], 0.6)
+        box(f"awning{i}", (3.0, 0.9, 0.12), (x, 4.7, 2.2), shop); box(f"shopdoor{i}", (1.4, 0.05, 1.8), (x, 5.13, 0.95), mat(f"sd{i}", "#2c2c34", 0.4))
+    pole = mat("lamp", "#3a3a40", 0.5); glow = mat("lampglow", "#fff2b0", 0.2)
+    for x in (-5, 1, 7):
+        cyl(f"lamp_post{x}", 0.07, 3.2, (x, 3.7, 1.6), pole); sphere(f"lamp_head{x}", 0.2, (x, 3.7, 3.3), (1, 1, 1), glow)
+
+def build_metro(env):
+    """Stylized metro station: platform, tiled wall, pillars, safety line, a train that rolls in (keyframed)."""
+    floor = mat("platform", "#8d8a84", 0.5); wall = mat("tile", "#e9e6dc", 0.3); pil = mat("pillar", "#8a9099", 0.5)
+    box("platform", (24, 14, 0.3), (0, -3, -0.15), floor); box("trackbed", (24, 4.5, 0.3), (0, 6.25, -0.8), mat("track", "#2a2a2e", 0.9))
+    box("backwall", (24, 0.3, 6), (0, 8.6, 3), wall); box("stripe", (24, 0.31, 0.5), (0, 8.59, 2.6), mat("stripe", "#2a6fb0", 0.4))
+    box("safety_line", (24, 0.25, 0.02), (0, 3.7, 0.01), mat("yellow", "#f2c230", 0.5))
+    for x in (-8, -3, 3, 8): box(f"pillar{x}", (0.5, 0.5, 5), (x, 3.9, 2.5), pil)
+    box("ceiling", (24, 14, 0.2), (0, 2, 5.1), mat("ceil", "#6b7078", 0.7))
+    box("sign", (2.2, 0.1, 0.6), (-1, 8.4, 4.4), mat("signblue", "#1f5fa8", 0.4)); box("sign_bar", (1.6, 0.11, 0.12), (-1, 8.38, 4.4), mat("signwhite", "#ffffff", 0.4))
+    tm = mat("train", "#d9dde2", 0.3); tdark = mat("traindark", "#2b3340", 0.3); trc = mat("trainred", "#c0392b", 0.4)
+    train = []
+    for k in range(3):
+        cx = -4.2 * k
+        train += [box(f"car{k}", (4.0, 2.4, 2.6), (cx, 5.4, 1.6), tm), box(f"carstripe{k}", (4.02, 2.42, 0.3), (cx, 5.4, 1.2), trc)]
+        for d in (-1.0, 1.0): train.append(box(f"cardoor{k}_{d}", (0.9, 0.05, 1.7), (cx + d, 4.18, 1.25), tdark))
+        train.append(box(f"carwin{k}", (3.2, 0.05, 0.6), (cx, 4.18, 2.2), tdark))
+    sx, ex = env.get("train_from", -18), env.get("train_to", 6); n = env.get("train_frames", 48)
+    for o in train:
+        x0 = o.location.x; o.location.x = x0 + sx; o.keyframe_insert("location", frame=1, index=0)
+        o.location.x = x0 + ex; o.keyframe_insert("location", frame=n, index=0)
+        for fc in o.animation_data.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
+    for x in (-6, 0, 6): box(f"light{x}", (1.6, 0.4, 0.06), (x, 1, 5.0), mat(f"tube{x}", "#ffffff", 0.2)); 
+    bpy.ops.object.light_add(type="AREA", location=(0, 2, 4.5)); l = bpy.context.object; l.name = "ceil_light"; l.data.energy = 250; l.data.size = 8
+
 def build_environment(env):
     g = mat("ground", env.get("ground", "#d9c9a3"), 0.9)
     bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0)); o = bpy.context.object; o.name = "ground"; o.data.materials.append(g)
+    if env.get("style"): o.location.z = -0.05
+    if env.get("style") == "shubra": build_shubra(env)
+    if env.get("style") == "metro": build_metro(env)
     if "fountain" in env.get("props", []):
         stone = mat("stone", "#b8b8c0"); water = mat("water", "#5ab0e0", 0.1)
         cyl("fountain_base", 0.9, 0.4, (0, 3.0, 0.2), stone); cyl("fountain_water", 0.75, 0.05, (0, 3.0, 0.42), water); cyl("fountain_post", 0.12, 1.0, (0, 3.0, 0.9), stone)
     if "tree" in env.get("props", []):
         cyl("tree_trunk", 0.18, 1.6, (4, 4, 0.8), mat("bark", "#6b4a2b")); sphere("tree_crown", 1.1, (4, 4, 2.3), (1, 1, 0.9), mat("leaf", "#3f9b45"))
     # lighting: key sun, fill area, rim point
-    bpy.ops.object.light_add(type="SUN", location=(4, -4, 6)); k = bpy.context.object; k.name = "key"; k.data.energy = 3.0; k.rotation_euler = (math.radians(50), 0, math.radians(35))
-    bpy.ops.object.light_add(type="AREA", location=(-4, -3, 3)); f = bpy.context.object; f.name = "fill"; f.data.energy = 200; f.data.size = 4
-    bpy.ops.object.light_add(type="POINT", location=(0, 4, 3)); r = bpy.context.object; r.name = "rim"; r.data.energy = 300
+    bpy.ops.object.light_add(type="SUN", location=(4, -4, 6)); k = bpy.context.object; k.name = "key"; k.data.energy = env.get("sun", 2.2); k.rotation_euler = (math.radians(50), 0, math.radians(35))
+    bpy.ops.object.light_add(type="AREA", location=(-4, -3, 3)); f = bpy.context.object; f.name = "fill"; f.data.energy = env.get("fill", 200); f.data.size = 4
+    bpy.ops.object.light_add(type="POINT", location=(0, 4, 3)); r = bpy.context.object; r.name = "rim"; r.data.energy = env.get("rim", 300)
     w = bpy.context.scene.world or bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True
     w.node_tree.nodes["Background"].inputs["Color"].default_value = hexcol(env.get("sky", "#bfe3ff")); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
 
@@ -149,7 +200,7 @@ def main():
     bpy.ops.object.empty_add(location=(0, 0, 1.0)); target = bpy.context.object; target.name = "cam_target"
     bpy.ops.object.camera_add(); cam = bpy.context.object; cam.name = "camera"; sc.camera = cam
     tc = cam.constraints.new("TRACK_TO"); tc.target = target; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
-    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.file_format = "PNG"; sc.view_settings.view_transform = "Standard"
     for shot in spec["shots"]:
         frames = shot["frames"]; sc.frame_start, sc.frame_end = 1, frames
         for name, rig in rigs.items(): animate(rig, shot.get("actions", {}).get(name, "idle"), frames, 0)
