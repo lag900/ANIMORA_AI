@@ -1,0 +1,172 @@
+{
+ "_note": "VRAM numbers are rough planning ESTIMATES (weights + typical working memory), not measurements. Run scripts/validate_gpu.py on the target machine to calibrate. Edit/extend this file when new models appear; no code change needed.",
+ "models": [
+  {
+   "id": "llm-qwen2.5-7b",
+   "kind": "llm",
+   "family": "qwen2.5",
+   "quality": 7,
+   "vram_mb": {
+    "fp16": 16000,
+    "q8_0": 8800,
+    "q4_k_m": 5300
+   }
+  },
+  {
+   "id": "llm-qwen2.5-3b",
+   "kind": "llm",
+   "family": "qwen2.5",
+   "quality": 4,
+   "vram_mb": {
+    "q8_0": 3900,
+    "q4_k_m": 2400
+   }
+  },
+  {
+   "id": "llm-qwen2.5-1.5b",
+   "kind": "llm",
+   "family": "qwen2.5",
+   "quality": 2,
+   "vram_mb": {
+    "q4_k_m": 1400
+   }
+  },
+  {
+   "id": "img-flux-dev",
+   "kind": "image",
+   "family": "flux",
+   "quality": 9,
+   "vram_mb": {
+    "fp16": 24000,
+    "fp8": 13000,
+    "q4": 8500
+   }
+  },
+  {
+   "id": "img-sdxl",
+   "kind": "image",
+   "family": "sd",
+   "quality": 6,
+   "vram_mb": {
+    "fp16": 8500,
+    "fp8": 6500
+   }
+  },
+  {
+   "id": "img-sd15",
+   "kind": "image",
+   "family": "sd",
+   "quality": 3,
+   "vram_mb": {
+    "fp16": 4000
+   }
+  },
+  {
+   "id": "vid-wan2.1-14b",
+   "kind": "video",
+   "family": "wan",
+   "quality": 9,
+   "vram_mb": {
+    "fp16": 40000,
+    "fp8": 24000,
+    "q4": 14000
+   },
+   "per_mpx_frame_mb": 9.0
+  },
+  {
+   "id": "vid-wan2.1-1.3b",
+   "kind": "video",
+   "family": "wan",
+   "quality": 5,
+   "vram_mb": {
+    "fp16": 9000,
+    "fp8": 7000
+   },
+   "per_mpx_frame_mb": 6.0
+  },
+  {
+   "id": "vid-ltx-video",
+   "kind": "video",
+   "family": "ltx",
+   "quality": 6,
+   "vram_mb": {
+    "fp16": 12000,
+    "fp8": 8500
+   },
+   "per_mpx_frame_mb": 4.5
+  },
+  {
+   "id": "tts-piper",
+   "kind": "tts",
+   "family": "piper",
+   "quality": 3,
+   "vram_mb": {
+    "cpu": 0
+   }
+  },
+  {
+   "id": "tts-cosyvoice",
+   "kind": "tts",
+   "family": "cosyvoice",
+   "quality": 7,
+   "vram_mb": {
+    "fp16": 6000
+   }
+  },
+  {
+   "id": "stt-whisper-large-v3",
+   "kind": "stt",
+   "family": "whisper",
+   "quality": 9,
+   "vram_mb": {
+    "fp16": 10000,
+    "int8": 5000
+   }
+  },
+  {
+   "id": "stt-whisper-small",
+   "kind": "stt",
+   "family": "whisper",
+   "quality": 4,
+   "vram_mb": {
+    "fp16": 2000,
+    "cpu": 0
+   }
+  },
+  {
+   "id": "llm-qwen3-4b",
+   "kind": "llm",
+   "family": "qwen3",
+   "quality": 6,
+   "vram_mb": {
+    "q8_0": 5200,
+    "q4_k_m": 3000
+   },
+   "license": "Apache-2.0"
+  },
+  {
+   "id": "vid-ltx-video-2b",
+   "kind": "video",
+   "family": "ltx",
+   "quality": 5,
+   "vram_mb": {
+    "fp8": 5200,
+    "fp16": 9000
+   },
+   "per_mpx_frame_mb": 4.5,
+   "experimental": true,
+   "license": "check before commercial use"
+  },
+  {
+   "id": "llm-qwen3-14b",
+   "kind": "llm",
+   "family": "qwen3",
+   "quality": 8,
+   "vram_mb": {
+    "fp16": 30000,
+    "q8_0": 16500,
+    "q4_k_m": 9800
+   }
+  }
+ ]
+}

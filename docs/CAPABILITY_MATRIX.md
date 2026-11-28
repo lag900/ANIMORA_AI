@@ -1,0 +1,39 @@
+# Capability matrix
+
+Labels: **Implemented** (code exists, not yet validated), **CPU Validated** (automated tests pass on CPU, real behaviour), **GPU Validated** (measured on a real GPU; none yet),
+**Hardware Limited** (measured to exceed available hardware), **Experimental**, **Failed**, **Planned** (no code).
+A GPU feature is never marked GPU Validated from a CPU run. Sandbox used for validation: 1 vCPU, 2 GB RAM, no GPU, no Blender, no torch.
+
+| Capability | Spec ref | Status | Evidence / caveat |
+|---|---|---|---|
+| Hardware detection (GPU/VRAM/driver/CUDA/RAM/disk/tools) | 501+ | CPU Validated | tests/test_hardware_planner.py. nvidia-smi parsing tested on a fixture copied from the user's stated specs, not on a real RTX 4050. |
+| Adaptive model + quantization selection | 501+ | CPU Validated | Pure logic over `model_catalog.json`; VRAM numbers are estimates until calibrated on a GPU. |
+| Safe video resolution/duration/batch | 501+ | CPU Validated (logic) | Heuristic memory model; `estimate: true` in output until calibrated. |
+| Multi-GPU placement | 501+ | CPU Validated (logic) | Simulated reports only; never run on 2 GPUs. |
+| Alternatives when hardware-limited | 501+ | CPU Validated | Falls back to "use Blender pipeline" when no video model fits. |
+| GPU resource manager (sequential load, bounded OOM recovery) | 21-25, 32 | CPU Validated (logic) | Tested with simulated OOM exceptions. Real CUDA OOM handling: `scripts/test_cuda.py` (GPU Validated pending). |
+| CPU benchmark | 7 | CPU Validated | Real numpy matmul timing. |
+| GPU / LLM / image / video / Blender benchmarks | 7, 15 | Implemented | Scripts exist, exit 2 "Unavailable" without prerequisites. Never run on a GPU yet. |
+| Local-only LLM backends (Ollama, llama.cpp server) | 8, 9 | CPU Validated (protocol) | Tested against a local HTTP stub. Never run against a real model. Remote hosts are refused. |
+| Schema-validated structured output with bounded repair | 462 | CPU Validated | |
+| AI Director: requirements from brief (LLM) | 46-50 | Implemented | Needs a running local LLM; untested with a real model. |
+| AI Director: LLM planning | 51-52 | Implemented | Same. |
+| AI Director: rule-based planner, estimate, task DAG, decisions, modes, pause/cancel, approvals | 51-70 | CPU Validated | tests/test_pipeline.py, test_llm_director.py. |
+| Bounded targeted regeneration, partial-failure preservation, idempotent reruns | 63-65, 464 | CPU Validated | Using a test-only provider whose outputs are flagged mocked. |
+| Production memory (versions, approval, rollback, isolation, continuity conflicts) | 326-350 | CPU Validated | Keyword retrieval only. Embedding retrieval and knowledge graph: Planned. |
+| Character Studio (IDs, canonical refs, identity lock) | 116-145 | CPU Validated | |
+| Identity consistency evaluation | 143-144 | CPU Validated (baseline) | Colour/layout embedding, NOT a face/identity model. Needs CLIP/DINOv2 on GPU to be meaningful for art. |
+| Storyboard cards + animatic (PIL + FFmpeg) | 166+, 481 | CPU Validated | Timed stills for review. This is an animatic, not animation. |
+| Final assembly (FFmpeg concat) | 365-366 | CPU Validated | Only on clips supplied by a provider. |
+| Storage budget, 15 GB disk floor, resumable verified downloads | 44-48 | CPU Validated | Range resume + sha256 tested on a local server. Licence validation: Planned. |
+| SQLite schema + migrations | 463 | CPU Validated | Postgres migration: Planned. |
+| ComfyUI adapter (image) | 14 | Planned | M2 |
+| SDXL/SD1.5 generation, LoRA, IP-Adapter | 10-13 | Planned | M2 (benchmark script exists) |
+| LTX-Video 2B | 15 | Experimental (script only) | Not run. |
+| Wan 2.1 1.3B | 16 | Planned | After compatibility testing. |
+| Blender scene build, rigging, Eevee/Cycles-OptiX render | 18-20 | Planned | M3. Benchmark script only. |
+| NVENC encode | 43 | Planned | Detection implemented, encode path not. |
+| Voice (Piper/CosyVoice), Whisper, lip sync, SFX | 291-310 | Planned | M4 |
+| Model training studio | 391-410 | Planned | After repeatable production workflows (496). |
+| Web UI / dashboard, auth, RBAC | 411-455 | Planned | Deliberately last. |
+| Real end-to-end film generation | 476-493 | **Not working** | No generation provider exists yet. The pipeline fails honestly with `ProviderUnavailable`. |
