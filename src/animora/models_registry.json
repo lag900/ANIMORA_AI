@@ -1,0 +1,14 @@
+{
+ "_note": "Repos, license ids and revisions read from the HuggingFace API on 2026-11-28. Sizes are the fp16 subsets downloaded (allow_patterns), computed from API file sizes. Nothing is downloaded without explicit consent.",
+ "models": {
+  "sd15": {"role": "image", "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5", "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+           "license": "creativeml-openrail-m", "pipeline": "sd15", "min_vram_mb": 3500,
+           "allow_patterns": ["model_index.json", "scheduler/*", "tokenizer/*", "text_encoder/config.json", "text_encoder/model.fp16.safetensors", "unet/config.json", "unet/diffusion_pytorch_model.fp16.safetensors", "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors", "feature_extractor/*"]},
+  "sdxl": {"role": "image", "repo": "stabilityai/stable-diffusion-xl-base-1.0", "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+           "license": "openrail++", "pipeline": "sdxl", "min_vram_mb": 5000,
+           "allow_patterns": ["model_index.json", "scheduler/*", "tokenizer/*", "tokenizer_2/*", "text_encoder/config.json", "text_encoder/model.fp16.safetensors", "text_encoder_2/config.json", "text_encoder_2/model.fp16.safetensors", "unet/config.json", "unet/diffusion_pytorch_model.fp16.safetensors", "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors"]},
+  "ip-adapter": {"role": "adapter", "repo": "h94/IP-Adapter", "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+           "license": "apache-2.0",
+           "allow_patterns": ["models/image_encoder/config.json", "models/image_encoder/model.safetensors", "models/ip-adapter_sd15.safetensors", "sdxl_models/ip-adapter_sdxl_vit-h.safetensors"]}
+ }
+}
