@@ -3,7 +3,7 @@ Every image is produced by ImageGenerator. If generation fails, the demo reports
 from __future__ import annotations
 import json, time
 from pathlib import Path
-from . import db
+from . import db, modelstore
 from .characters import CharacterStudio
 from .imagegen import ImageGenerator, GenParams, view_prompt, GenerationFailed
 from .memory import ProductionMemory
@@ -33,6 +33,9 @@ def run_demo(out_dir: str, models_dir: str | None = None, model: str | None = No
         model = model or ("sdxl" if "sdxl" in avail and (not gen.cuda or gen.gpu.budget >= 4800) else "sd15")
         if model not in avail:
             report.update(ok=False, error=f"model {model!r} not installed (installed: {avail}). Run: animora models download {model}")
+            return _finish(report, guard, out, gen)
+        if loader is None and not Path(modelstore.model_dir(gen.models_dir, "ip-adapter"), "ANIMORA_MANIFEST.json").exists():
+            report.update(ok=False, error="ip-adapter not installed (needed for consistent views/frames). Run: animora models download ip-adapter")
             return _finish(report, guard, out, gen)
         size = size or (768 if model == "sdxl" else 512)
         con = db.connect(str(out / "demo.sqlite")); pid = db.create_project(con, "phase2-demo")

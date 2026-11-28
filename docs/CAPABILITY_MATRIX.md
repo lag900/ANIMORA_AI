@@ -27,8 +27,14 @@ A GPU feature is never marked GPU Validated from a CPU run. Sandbox used for val
 | Final assembly (FFmpeg concat) | 365-366 | CPU Validated | Only on clips supplied by a provider. |
 | Storage budget, 15 GB disk floor, resumable verified downloads | 44-48 | CPU Validated | Range resume + sha256 tested on a local server. Licence validation: Planned. |
 | SQLite schema + migrations | 463 | CPU Validated | Postgres migration: Planned. |
-| ComfyUI adapter (image) | 14 | Planned | M2 |
-| SDXL/SD1.5 generation, LoRA, IP-Adapter | 10-13 | Planned | M2 (benchmark script exists) |
+| Model store: size plan, existing-file detection, 15 GB floor, consent, sha256, licence manifest | 44-48, 25 | CPU Validated | docs/PHASE2.md |
+| Image generator control flow (seeds, metadata, unload-before-load, OOM ladder, VAE tiling API) | 14-17, 23 | CPU Validated | Real diffusers + tiny random-weight model. Found and fixed a real API bug. |
+| SDXL / SD1.5 real inference, offload, fp16 on CUDA | 10-13, 26-28 | Implemented (not validated) | No GPU here |
+| IP-Adapter, LoRA loading | 21-22 | Implemented (not validated) | |
+| Offline proof (socket guard + HF offline flags) | 47 | CPU Validated | Python-level only |
+| Phase 2 demo (2 chars x 4 views, env, 3 frames) | 41-46 | Implemented (not validated) | Fails honestly if models are missing |
+| setup.sh / run_diagnostics.sh | 1-10, 26-40 | Implemented (diagnostics CPU run OK; setup.sh syntax only) | |
+| ComfyUI install | 14 | Implemented (install only, no generation adapter) | |
 | LTX-Video 2B | 15 | Experimental (script only) | Not run. |
 | Wan 2.1 1.3B | 16 | Planned | After compatibility testing. |
 | Blender scene build, rigging, Eevee/Cycles-OptiX render | 18-20 | Planned | M3. Benchmark script only. |

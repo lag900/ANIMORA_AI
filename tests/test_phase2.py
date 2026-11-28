@@ -126,3 +126,9 @@ def test_demo_reports_failure_when_models_missing(tmp_path):
     r = run_demo(str(tmp_path / "d"), models_dir=str(tmp_path / "none"), model="sdxl")
     assert r["ok"] is False and "not installed" in r["error"] and r["label"] == "NOT GPU-validated" and r["network_audit"]["external_connection_attempts"] == 0
     assert not list((tmp_path / "d").glob("*.png"))  # no placeholder images
+
+def test_demo_requires_ip_adapter(tmp_path):
+    from animora.demo import run_demo
+    m = tmp_path / "models" / "sd15"; m.mkdir(parents=True); (m / "ANIMORA_MANIFEST.json").write_text("{}")
+    r = run_demo(str(tmp_path / "d"), models_dir=str(tmp_path / "models"), model="sd15")
+    assert r["ok"] is False and "ip-adapter" in r["error"]

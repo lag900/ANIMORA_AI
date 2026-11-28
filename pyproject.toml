@@ -6,6 +6,7 @@ requires-python = ">=3.10"
 dependencies = ["pydantic>=2", "psutil", "pillow", "numpy"]
 [project.optional-dependencies]
 dev = ["pytest"]
+gpu = ["diffusers", "transformers", "accelerate", "safetensors", "huggingface_hub", "peft"]
 [project.scripts]
 animora = "animora.cli:main"
 [build-system]
