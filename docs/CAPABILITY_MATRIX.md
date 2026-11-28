@@ -60,3 +60,6 @@ A GPU feature is never marked GPU Validated from a CPU run. Sandbox used for val
 | End-to-end (scripts/e2e_cpu_av.py) | CPU-tested | 12-frame render -> mp4 + mixed audio + subtitles, ffprobe: h264 + aac, 1.0 s |
 
 Voices are small (~60 MB each) downloads from rhasspy/piper-voices rev 613b6e5ad36ddca4e70e171957291483dc244d9f; tests skip when missing. Only one sentence per language was measured; that is not a quality claim.
+
+## Voices (research + registry)
+See docs/VOICES.md. Registry/consent checks and the pyworld pitch/formant layer are CPU-tested (tests/test_voices.py). No Egyptian voice is validated; no cloning engine was run.

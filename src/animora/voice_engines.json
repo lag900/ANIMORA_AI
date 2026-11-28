@@ -1,0 +1,13 @@
+{"engines": {
+ "piper": {"kind": "tts", "commercial": "unverified_per_voice", "licence": "Piper code MIT; each voice follows its dataset licence (lessac: Blizzard 2013 licence URL; ar_JO kareem: 'See URL' in MODEL_CARD, not verified)", "egyptian": false, "source": "https://huggingface.co/rhasspy/piper-voices/raw/main/ar/ar_JO/kareem/medium/MODEL_CARD"},
+ "chatterbox_egyptian_namaa": {"kind": "finetuned", "commercial": "unverified_training_data", "licence": "MIT on model card; training data provenance not stated", "egyptian": true, "source": "https://huggingface.co/NAMAA-Space/NAMAA-Egyptian-TTS"},
+ "chatterbox_egyptian_aliabdallah": {"kind": "finetuned", "commercial": "unverified_training_data", "licence": "Apache-2.0 on model card; 120 h Egyptian data, source not stated; card says training 73% of 1 epoch", "egyptian": true, "source": "https://huggingface.co/AliAbdallah/egyptian-arabic-tts-chatterbox"},
+ "xtts_v2": {"kind": "zero_shot_clone", "commercial": false, "licence": "Coqui Public Model License: non-commercial only, outputs included", "egyptian": false, "source": "https://huggingface.co/coqui/XTTS-v2/raw/main/LICENSE.txt"},
+ "mms_tts_ara": {"kind": "tts", "commercial": false, "licence": "CC-BY-NC-4.0", "egyptian": false, "source": "https://huggingface.co/facebook/mms-tts-ara"},
+ "habibi_f5_arabic": {"kind": "zero_shot_clone", "commercial": false, "licence": "CC-BY-NC-SA-4.0 (mirror card)", "egyptian": true, "source": "https://huggingface.co/amrhym/xttsv2/blob/main/README.md"},
+ "f5_tts_base": {"kind": "zero_shot_clone", "commercial": false, "licence": "code MIT, pretrained weights CC-BY-NC (Emilia data)", "egyptian": false, "source": "https://github.com/SWivid/F5-TTS/"},
+ "fish_speech": {"kind": "zero_shot_clone", "commercial": false, "licence": "Fish Audio community/research licence; commercial needs separate licence", "egyptian": false, "source": "https://fish.audio/blog/what-we-mean-by-open-source-for-s2/"},
+ "openvoice_v2": {"kind": "voice_conversion", "commercial": true, "licence": "MIT (stated by repo and HF card; Arabic not in its listed languages, usable as tone-colour converter over another TTS)", "egyptian": false, "source": "https://github.com/myshell-ai/OpenVoice/"},
+ "rvc": {"kind": "voice_conversion", "commercial": true, "licence": "MIT code; needs per-speaker training on consented recordings", "egyptian": false, "source": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion"},
+ "world_variety": {"kind": "dsp", "commercial": true, "licence": "pyworld/WORLD permissive (not re-verified here)", "egyptian": false, "source": "https://pypi.org/project/pyworld/"}
+}}
